@@ -200,42 +200,32 @@ $("#openCart").onclick=()=>cartPanel(true);$("#closeCart").onclick=()=>cartPanel
  if(!receipt)return;
  let overlay=document.getElementById("receiptOverlay");
  if(!overlay){
-  const style=document.createElement("style");
-  style.id="receiptStyles";
-  style.textContent=`
-   #receiptOverlay{position:fixed;inset:0;z-index:100;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-   .receipt-dialog{width:min(560px,100%);max-height:92dvh;overflow:auto;background:#fff;color:#111;padding:clamp(22px,5vw,38px);box-shadow:0 20px 70px #0005}
-   .receipt-top{display:flex;justify-content:space-between;align-items:start;border-bottom:2px solid #111;padding-bottom:18px}
-   .receipt-brand{font:900 38px/.8 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.04em}.receipt-brand span{color:#d71920}
-   .receipt-kicker{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#777;margin:8px 0 0}
-   .receipt-close{border:0;background:none;font-size:26px}
-   .receipt-status{display:inline-block;margin:20px 0 8px;padding:7px 10px;background:#f4f4f1;color:#555;font-size:9px;font-weight:700;letter-spacing:.12em}
-   .receipt-title{font:800 38px/.9 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:0 0 8px}
-   .receipt-note{font-size:10px;color:#777;line-height:1.6}
-   .receipt-meta{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px 0;border-bottom:1px solid #e4e4e1}
-   .receipt-meta small,.receipt-section-label{display:block;color:#777;font-size:8px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
-   .receipt-meta strong{font-size:11px;line-height:1.6;overflow-wrap:anywhere}
-   .receipt-lines{width:100%;border-collapse:collapse;margin:16px 0}
-   .receipt-lines th{text-align:left;color:#777;font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:8px 0;border-bottom:1px solid #ddd}
-   .receipt-lines td{font-size:10px;padding:12px 0;border-bottom:1px solid #eee;vertical-align:top}
-   .receipt-lines th:last-child,.receipt-lines td:last-child{text-align:right}
-   .receipt-totals{margin-left:auto;width:min(230px,100%);font-size:11px}
-   .receipt-total{display:flex;justify-content:space-between;padding:6px 0}
-   .receipt-grand{border-top:1px solid #111;margin-top:7px;padding-top:12px;font-size:16px;font-weight:800}
-   .receipt-actions{display:flex;gap:9px;margin-top:24px}
-   .receipt-actions button{flex:1;border:1px solid #111;padding:13px;background:#111;color:#fff;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-   .receipt-actions button.secondary{background:#fff;color:#111}
-   @media(max-width:420px){.receipt-meta{gap:10px}.receipt-dialog{padding:20px}.receipt-title{font-size:32px}}
-   @media print{body>*:not(#receiptOverlay){display:none!important}#receiptOverlay{position:static;display:block;padding:0;background:#fff;overflow:visible}.receipt-dialog{width:100%;max-height:none;overflow:visible;box-shadow:none;padding:0}.receipt-close,.receipt-actions{display:none!important}}
-  `;
-  document.head.appendChild(style);
-  overlay=document.createElement("div");overlay.id="receiptOverlay";
-  overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove()});
+  overlay=document.createElement("div");
+  overlay.id="receiptOverlay";
+  overlay.style.cssText="position:fixed;inset:0;z-index:100;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto";
   document.body.appendChild(overlay);
+  overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove()});
  }
- const date=new Date(receipt.date);
- const dateLabel=Number.isNaN(date.getTime())?"Just now":date.toLocaleString();
- const rows=(receipt.items||[]).map(item=>'<tr><td>'+esc(item.name)+'<br><span style="color:#777">Qty '+Number(item.quantity)+' × e.preventDefault();const form=e.currentTarget;if(!cart.length){$("#message").textContent="Add a piece before checking out.";return}const data=Object.fromEntries(new FormData(form).entries());const customer={name:data.name,email:data.email,phone:data.phone,address:data.address};try{const d=await api("/api/checkout",{method:"POST",body:JSON.stringify({customer,accountMode:data.accountMode,password:data.password,paymentMethod:data.paymentMethod,paymentOutcome:data.paymentOutcome,items:cart})});if(d.checkoutUrl){cart=[];renderCart();window.location.assign(d.checkoutUrl);return}if(d.paymentStatus==="failed"){$("#message").textContent="Payment unsuccessful. Order #"+d.orderId+" was not confirmed. Your bag is still available so you can try again.";return}cart=[];renderCart();form.reset();$("#checkoutPassword").hidden=true;$("#checkoutPassword").required=false;document.querySelector('[data-toggle-password="checkoutPassword"]').hidden=true;$("#paymentMethod").value="card";$("#paymentMethod").dispatchEvent(new Event("change"));$("#message").textContent="Demo checkout successful. Receipt for order #"+d.orderId+" is ready.";showReceipt(d.receipt);if(d.accountCreated){try{currentUser=(await api("/api/auth/me")).user;$("#openAccount").textContent="Hi, "+currentUser.name.split(" ")[0]}catch{}}}catch(err){$("#message").textContent=err.message}});
+ const rows=(receipt.items||[]).map(item=>"<tr><td>"+esc(item.name)+"<br><small>Qty "+Number(item.quantity)+" × $"+money(item.unitPrice)+"</small></td><td>$"+money(item.lineTotal)+"</td></tr>").join("");
+ const customer=receipt.customer||{};
+ overlay.innerHTML="<section role='dialog' aria-modal='true' style='width:min(560px,100%);max-height:92dvh;overflow:auto;background:#fff;color:#111;padding:clamp(22px,5vw,38px)'><header style='display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:18px'><strong style='font-size:34px'>STND<span style='color:#d71920'>.</span></strong><button type='button' data-close-receipt aria-label='Close receipt' style='border:0;background:none;font-size:25px'>×</button></header><p style='font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#777'>Payment receipt · Order #"+esc(String(receipt.orderId))+"</p><h2 style='font-size:34px;line-height:1;text-transform:uppercase'>Thank you<br>for your order.</h2><p style='font-size:11px;color:#777'>"+esc(new Date(receipt.date||Date.now()).toLocaleString())+"</p><p><strong>"+esc(customer.name||"Customer")+"</strong><br>"+esc(customer.email||"")+"</p><table style='width:100%;border-collapse:collapse;text-align:left;font-size:12px'><thead><tr><th>Item</th><th style='text-align:right'>Total</th></tr></thead><tbody>"+rows+"</tbody></table><p style='display:flex;justify-content:space-between;border-top:1px solid #111;padding-top:14px'><strong>Total paid</strong><strong>$"+money(receipt.total)+"</strong></p><p style='font-size:9px;color:#777'>Payment reference: "+esc(receipt.paymentReference||"")+"</p><p style='font-size:9px;color:#777'>"+(receipt.simulation?"Simulated checkout receipt.":"")+"</p><button type='button' data-print-receipt style='width:100%;padding:13px;background:#111;color:#fff;border:0;margin-top:12px'>Print receipt</button></section>";
+ overlay.querySelector("[data-close-receipt]").onclick=()=>overlay.remove();
+ overlay.querySelector("[data-print-receipt]").onclick=()=>window.print();
+}
+$("#checkout").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const form=e.currentTarget;
+ if(!cart.length){$("#message").textContent="Add a piece before checking out.";return}
+ const data=Object.fromEntries(new FormData(form).entries());
+ const customer={name:data.name,email:data.email,phone:data.phone,address:data.address};
+ try{
+  const d=await api("/api/checkout",{method:"POST",body:JSON.stringify({customer,accountMode:data.accountMode,password:data.password,paymentMethod:data.paymentMethod,paymentOutcome:data.paymentOutcome,items:cart})});
+  if(d.checkoutUrl){cart=[];renderCart();window.location.assign(d.checkoutUrl);return}
+  if(d.paymentStatus==="failed"){$("#message").textContent="Payment unsuccessful. Order #"+d.orderId+" was not confirmed. Your bag is still available so you can try again.";return}
+  cart=[];renderCart();form.reset();$("#checkoutPassword").hidden=true;$("#checkoutPassword").required=false;document.querySelector('[data-toggle-password="checkoutPassword"]').hidden=true;$("#paymentMethod").value="card";$("#paymentMethod").dispatchEvent(new Event("change"));$("#message").textContent="Checkout successful. Receipt for order #"+d.orderId+" is ready.";if(d.receipt)showReceipt(d.receipt);
+  if(d.accountCreated){try{currentUser=(await api("/api/auth/me")).user;$("#openAccount").textContent="Hi, "+currentUser.name.split(" ")[0]}catch{}}
+ }catch(err){$("#message").textContent=err.message}
+});
 function accountOpen(open){$("#accountBackdrop").classList.toggle("open",open);if(open)refreshAccount()}$("#openAccount").onclick=()=>accountOpen(true);$("#closeAccount").onclick=()=>accountOpen(false);$("#accountBackdrop").addEventListener("click",e=>{if(e.target.id==="accountBackdrop")accountOpen(false)});
 function setAuthMode(mode){authMode=mode;document.querySelectorAll("[data-auth-mode]").forEach(b=>b.classList.toggle("active",b.dataset.authMode===mode));const f=$("#authForm");if(!f)return;f.elements.name.parentElement.hidden=mode!=="register";f.elements.name.required=mode==="register";$("#authSubmit").textContent=mode==="register"?"Create account →":"Sign in →";$("#authMessage").textContent=mode==="register"?"Create an account to track your STND. orders.":"Sign in to view your orders."}
 function authMarkup(){return '<div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-mode="login">Sign in</button><button type="button" class="auth-tab" data-auth-mode="register">Create account</button></div><form id="authForm" class="auth-form"><label>Full name<input name="name" autocomplete="name"></label><label>Email address<input name="email" type="email" required></label><label>Password<input name="password" id="authPassword" type="password" minlength="8" required><button type="button" class="password-toggle" data-toggle-password="authPassword">Show password</button></label><button class="button-red" type="submit" id="authSubmit">Sign in →</button><div class="auth-divider">OR</div><button class="google-button" type="button" id="googleSignIn">Continue with Google</button><p class="notice" id="authMessage">Sign in or create an account.</p></form>'}
