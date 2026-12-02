@@ -37,6 +37,10 @@
 .hero-image img,.drop-image img,.category-card img{will-change:transform}
 @media(prefers-reduced-motion:reduce){.intro-screen{display:none!important}.js-motion [data-reveal]{opacity:1!important;transform:none!important}}
 
+/* Mobile-safe fallback: the storefront must never depend on the intro animation or reveal observer. */
+.intro-screen{display:none!important}
+.js-motion [data-reveal]{opacity:1!important;transform:none!important}
+
 /* STND. terms acknowledgement */
 .terms-overlay{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(7px)}
 .terms-overlay.open{display:flex;pointer-events:auto}
