@@ -37,9 +37,12 @@
 .hero-image img,.drop-image img,.category-card img{will-change:transform}
 @media(prefers-reduced-motion:reduce){.intro-screen{display:none!important}.js-motion [data-reveal]{opacity:1!important;transform:none!important}.hero-copy>*{opacity:1!important;transform:none!important}}
 
-/* Mobile-safe fallback: the storefront must never depend on the intro animation or reveal observer. */
-.intro-screen{display:none!important}
+/* Mobile-safe fallback: keep the opening brand card, but never hide storefront content. */
 .js-motion [data-reveal]{opacity:1!important;transform:none!important}
+.hero-copy>*{opacity:1!important;transform:none!important}
+.intro-static .intro-letter{transform:none;opacity:1}
+.intro-static .intro-kicker,.intro-static .intro-foot{opacity:1}
+.intro-static .intro-rule{width:min(42vw,360px)}
 
 /* STND. terms acknowledgement */
 .terms-overlay{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(7px)}
@@ -107,8 +110,13 @@ function initSTNDMotion(){
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const gsap=window.gsap;
  const scrollTrigger=window.ScrollTrigger;
- /* Motion is optional: never hide the storefront if a CDN script is unavailable. */
- if(reduced||!gsap||!scrollTrigger){intro.remove();return}
+ /* Motion is optional. Preserve the STND. opening card even when the animation CDN is unavailable. */
+ if(reduced){intro.remove();return}
+ if(!gsap||!scrollTrigger){
+  intro.classList.add('intro-static');
+  window.setTimeout(()=>intro.remove(),1800);
+  return;
+ }
  try{
   gsap.registerPlugin(scrollTrigger);
   document.documentElement.classList.add('js-motion');
