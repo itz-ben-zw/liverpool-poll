@@ -99,29 +99,38 @@
 <script>
 function initSTNDMotion(){
  const intro=document.getElementById('introScreen');
+ if(!intro)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const gsap=window.gsap;
- if(!gsap||reduced){intro?.remove();return}
- gsap.registerPlugin(window.ScrollTrigger);
- document.documentElement.classList.add('js-motion');
- const letters=gsap.utils.toArray('.intro-letter');
- const tl=gsap.timeline({defaults:{ease:'power3.out'},onComplete:()=>{intro?.remove();document.documentElement.classList.remove('js-motion')}});
- tl.to('.intro-kicker',{opacity:1,y:0,duration:.45})
-   .to(letters,{y:0,opacity:1,duration:.85,stagger:.09,ease:'power4.out'},'-=.12')
-   .to('.intro-rule',{width:'min(42vw,360px)',duration:.55},'-=.25')
-   .to('.intro-foot',{opacity:1,duration:.4},'-=.2')
-   .to('.intro-inner',{scale:.94,opacity:0,duration:.45,delay:.45,ease:'power2.in'})
-   .to(intro,{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=.08');
- gsap.from('.hero-copy .eyebrow',{y:24,opacity:0,duration:.7,delay:2.1});
- gsap.from('.hero h1',{y:65,opacity:0,duration:1,delay:2.18,ease:'power4.out'});
- gsap.from('.hero-copy>p:not(.eyebrow),.hero-copy .button-red,.hero-index',{y:24,opacity:0,duration:.7,delay:2.35,stagger:.12});
- gsap.from('.hero-image img',{scale:1.13,duration:1.8,delay:2.05,ease:'power2.out'});
- gsap.utils.toArray('.section-head,.category-card,.new-drop,.manifesto,.product').forEach((el)=>{
-   el.setAttribute('data-reveal','');
-   gsap.fromTo(el,{y:38,opacity:0},{y:0,opacity:1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
- });
- /* The announcement marquee is handled by CSS, so do not add a second transform. */
- gsap.utils.toArray('.category-card img,.drop-image img').forEach(img=>gsap.to(img,{yPercent:-5,ease:'none',scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:true}}));
+ const scrollTrigger=window.ScrollTrigger;
+ /* Motion is optional: never hide the storefront if a CDN script is unavailable. */
+ if(reduced||!gsap||!scrollTrigger){intro.remove();return}
+ try{
+  gsap.registerPlugin(scrollTrigger);
+  document.documentElement.classList.add('js-motion');
+  const letters=gsap.utils.toArray('.intro-letter');
+  const tl=gsap.timeline({defaults:{ease:'power3.out'},onComplete:()=>{intro.remove();document.documentElement.classList.remove('js-motion')}});
+  tl.to('.intro-kicker',{opacity:1,y:0,duration:.45})
+    .to(letters,{y:0,opacity:1,duration:.85,stagger:.09,ease:'power4.out'},'-=.12')
+    .to('.intro-rule',{width:'min(42vw,360px)',duration:.55},'-=.25')
+    .to('.intro-foot',{opacity:1,duration:.4},'-=.2')
+    .to('.intro-inner',{scale:.94,opacity:0,duration:.45,delay:.45,ease:'power2.in'})
+    .to(intro,{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=.08');
+  gsap.from('.hero-copy .eyebrow',{y:24,opacity:0,duration:.7,delay:2.1});
+  gsap.from('.hero h1',{y:65,opacity:0,duration:1,delay:2.18,ease:'power4.out'});
+  gsap.from('.hero-copy>p:not(.eyebrow),.hero-copy .button-red,.hero-index',{y:24,opacity:0,duration:.7,delay:2.35,stagger:.12});
+  gsap.from('.hero-image img',{scale:1.13,duration:1.8,delay:2.05,ease:'power2.out'});
+  gsap.utils.toArray('.section-head,.category-card,.new-drop,.manifesto,.product').forEach((el)=>{
+    el.setAttribute('data-reveal','');
+    gsap.fromTo(el,{y:38,opacity:0},{y:0,opacity:1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+  /* The announcement marquee is handled by CSS, so do not add a second transform. */
+  gsap.utils.toArray('.category-card img,.drop-image img').forEach(img=>gsap.to(img,{yPercent:-5,ease:'none',scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:true}}));
+ }catch(error){
+  document.documentElement.classList.remove('js-motion');
+  intro.remove();
+  console.warn('STND motion disabled; storefront remains available.',error);
+ }
 }
 window.addEventListener('load',initSTNDMotion,{once:true});
 const INITIAL_CATALOG=[
@@ -360,7 +369,8 @@ async function loadProductReviews(id){const box=$("#productReviewList");if(!box)
 document.addEventListener("click",async e=>{const del=e.target.closest("[data-delete-review]");if(del){if(!confirm("Delete your review? This cannot be undone."))return;const product=products.find(p=>p.name===$("#productInfoTitle").textContent);if(!product)return;del.disabled=true;try{const d=await api("/api/products/"+product.id+"/reviews/"+del.dataset.deleteReview,{method:"DELETE"});await loadProductReviews(product.id);await loadProducts();$("#productReviewMessage").textContent=d.message}catch(err){alert(err.message);del.disabled=false}return}const report=e.target.closest("[data-report-review]");if(report){const product=products.find(p=>p.name===$("#productInfoTitle").textContent);if(!product)return;const reason=prompt("Why are you reporting this review? Enter: spam, harassment, hate_speech, profanity, misleading, or other.");if(reason===null)return;const normalized=reason.trim().toLowerCase().replace(/[ -]+/g,"_");if(!["spam","harassment","hate_speech","profanity","misleading","other"].includes(normalized)){alert("Please enter one of the listed reasons.");return}const details=prompt("Optional: add context for the moderation team (500 characters max).")||"";report.disabled=true;try{const d=await api("/api/reviews/"+report.dataset.reportReview+"/report",{method:"POST",body:JSON.stringify({reason:normalized,details})});alert(d.message);report.textContent="Reported"}catch(err){alert(err.message);report.disabled=false}}});
 document.addEventListener("submit",async e=>{if(e.target.id!=="productReviewForm")return;e.preventDefault();const product=products.find(p=>p.name===$("#productInfoTitle").textContent);if(!product)return;const msg=$("#productReviewMessage");try{const d=await api("/api/products/"+product.id+"/reviews",{method:"POST",body:JSON.stringify(Object.fromEntries(new FormData(e.target).entries()))});msg.textContent=d.message;e.target.reset();await loadProductReviews(product.id);await loadProducts()}catch(err){msg.textContent=err.message}});
 
-window.addEventListener('load', initSTNDMotion, { once: true });
+document.addEventListener('DOMContentLoaded', initSTNDMotion, { once: true });
+setTimeout(()=>{document.getElementById('introScreen')?.remove();document.documentElement.classList.remove('js-motion')},6500);
 </script>
   <script src="/ai-assistant.js" defer></script>
 </body></html>+money(item.unitPrice)+'</span></td><td>e.preventDefault();const form=e.currentTarget;if(!cart.length){$("#message").textContent="Add a piece before checking out.";return}const data=Object.fromEntries(new FormData(form).entries());const customer={name:data.name,email:data.email,phone:data.phone,address:data.address};try{const d=await api("/api/checkout",{method:"POST",body:JSON.stringify({customer,accountMode:data.accountMode,password:data.password,paymentMethod:data.paymentMethod,paymentOutcome:data.paymentOutcome,items:cart})});if(d.checkoutUrl){cart=[];renderCart();window.location.assign(d.checkoutUrl);return}if(d.paymentStatus==="failed"){$("#message").textContent="Payment unsuccessful. Order #"+d.orderId+" was not confirmed. Your bag is still available so you can try again.";return}cart=[];renderCart();form.reset();$("#checkoutPassword").hidden=true;$("#checkoutPassword").required=false;document.querySelector('[data-toggle-password="checkoutPassword"]').hidden=true;$("#paymentMethod").value="card";$("#paymentMethod").dispatchEvent(new Event("change"));$("#message").textContent="Payment successful. Order #"+d.orderId+" is confirmed. Reference: "+d.paymentReference+". Total: $"+money(d.total)+".";if(d.accountCreated){try{currentUser=(await api("/api/auth/me")).user;$("#openAccount").textContent="Hi, "+currentUser.name.split(" ")[0]}catch{}}}catch(err){$("#message").textContent=err.message}});
