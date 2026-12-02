@@ -9,7 +9,7 @@ const PORT = Number(process.env.PORT || 3000);
 if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required for STND PostgreSQL.");
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: false } : undefined, max: 3, idleTimeoutMillis: 30000, connectionTimeoutMillis: 10000 });
 pool.on("error", e => console.error("[database] pool error:", e.code || "unknown"));
-const ADMIN_EMAIL = String(process.env.STND_ADMIN_EMAIL || "").trim().toLowerCase();
+const ADMIN_EMAILS = String(process.env.STND_ADMIN_EMAILS || process.env.STND_ADMIN_EMAIL || "").split(",").map(email => email.trim().toLowerCase()).filter(Boolean);
 const SUPABASE_URL = String(process.env.SUPABASE_URL || "https://llfywhxskldofuhtfjmv.supabase.co").replace(/\/$/, "");
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 const PRODUCT_IMAGE_BUCKET = "stnd-product-images";
@@ -143,7 +143,7 @@ app.get("/api/health",asyncRoute(async(req,res)=>{await pool.query("select 1");r
 app.post("/api/auth/register",asyncRoute(async(req,res)=>{
   const {name,email,password}=req.body||{},mail=String(email||"").trim().toLowerCase();
   if(!validText(name,100)||!validEmail(mail)||typeof password!=="string"||password.length<8||password.length>200)return res.status(400).json({error:"Enter your name, a valid email and a password of at least 8 characters."});
-  if(ADMIN_EMAIL&&mail===ADMIN_EMAIL)return res.status(403).json({error:"The store administrator must use verified Google sign-in."});
+  if(ADMIN_EMAILS.includes(mail))return res.status(403).json({error:"The store administrator must use verified Google sign-in."});
   const c=await pool.connect();try{await c.query("begin");const r=await c.query("insert into public.users(name,email,password_hash,role) values($1,$2,$3,'customer') returning id,name,email,role,created_at",[name.trim(),mail,passwordHash(password)]);const token=await createSession(c,r.rows[0].id);await c.query("commit");setCookie(res,token);res.status(201).json({user:cleanUser(r.rows[0]),message:"Your STND. account is ready."});}
   catch(e){await c.query("rollback");if(e.code==="23505")return res.status(409).json({error:"An account with that email already exists. Sign in instead."});throw e;}finally{c.release();}
 }));
@@ -166,7 +166,7 @@ app.get("/auth/google/callback",asyncRoute(async(req,res)=>{
   const {tokens}=await client.getToken(req.query.code);if(!tokens.id_token)throw Error("Google ID token missing.");
   const ticket=await client.verifyIdToken({idToken:tokens.id_token,audience:GOOGLE_CLIENT_ID}),profile=ticket.getPayload();
   if(!profile?.sub||!profile.email||profile.email_verified!==true||!safeEqual(String(profile.nonce||""),nonce))throw Error("Google verification failed.");
-  const mail=profile.email.toLowerCase(),isAdmin=Boolean(ADMIN_EMAIL&&mail===ADMIN_EMAIL),c=await pool.connect();
+  const mail=profile.email.toLowerCase(),isAdmin=Boolean(ADMIN_EMAILS.includes(mail)),c=await pool.connect();
   try{await c.query("begin");let q=await c.query("select * from public.users where google_sub=$1 or lower(email)=lower($2) limit 1 for update",[profile.sub,mail]);let u=q.rows[0];
     if(u){if(u.google_sub&&u.google_sub!==profile.sub)throw Error("Google account conflict.");q=await c.query("update public.users set google_sub=$1,role=case when $2 then 'admin' else role end,updated_at=now() where id=$3 returning id,name,email,role,created_at",[profile.sub,isAdmin,u.id]);u=q.rows[0];}
     else{q=await c.query("insert into public.users(name,email,google_sub,role) values($1,$2,$3,$4) returning id,name,email,role,created_at",[String(profile.name||mail).slice(0,100),mail,profile.sub,isAdmin?"admin":"customer"]);u=q.rows[0];}
@@ -218,7 +218,7 @@ app.post("/api/checkout",asyncRoute(async(req,res)=>{
   const c=await pool.connect();let orderId=null,sessionToken=null,guestToken=null,total=0;
   try{
     await c.query("begin");let user=readCookie(req,COOKIE)?await getSession(readCookie(req,COOKIE),c):null;
-    if(accountMode==="signup"){if(ADMIN_EMAIL&&email===ADMIN_EMAIL)throw Object.assign(Error("The store administrator must use verified Google sign-in."),{status:403});if(user)throw Object.assign(Error("You are already signed in."),{status:400});const r=await c.query("insert into public.users(name,email,password_hash,role) values($1,$2,$3,'customer') returning id,name,email,role,created_at",[name,email,passwordHash(password)]);user=r.rows[0];sessionToken=await createSession(c,user.id);}
+    if(accountMode==="signup"){if(ADMIN_EMAILS.includes(email))throw Object.assign(Error("The store administrator must use verified Google sign-in."),{status:403});if(user)throw Object.assign(Error("You are already signed in."),{status:400});const r=await c.query("insert into public.users(name,email,password_hash,role) values($1,$2,$3,'customer') returning id,name,email,role,created_at",[name,email,passwordHash(password)]);user=r.rows[0];sessionToken=await createSession(c,user.id);}
     if(accountMode==="login"){const r=await c.query("select id,name,email,password_hash,role,created_at from public.users where lower(email)=lower($1) limit 1 for update",[email]);const u=r.rows[0];if(!u||!passwordMatches(password,u.password_hash))throw Object.assign(Error("Email or password is incorrect."),{status:401});user=u;sessionToken=await createSession(c,u.id);}
     if(user&&String(user.email).toLowerCase()!==email)throw Object.assign(Error("Use the email address linked to your account."),{status:400});
     const quantities=new Map();for(const item of items){const id=Number(item.id),q=Number(item.quantity);if(!Number.isSafeInteger(id)||!Number.isInteger(q)||q<1||q>99)throw Object.assign(Error("Invalid item in your bag."),{status:400});quantities.set(id,(quantities.get(id)||0)+q);}
