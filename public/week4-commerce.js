@@ -42,7 +42,7 @@
   }
   function mountCoupon(){
     const form=$("#checkout");if(!form||$("#w4Coupon"))return;
-    const submit=form.querySelector('button[type="submit"],input[type="submit"]');
+    const submit=form.querySelector('button[type="submit"],button:not([type]),input[type="submit"]');
     const box=document.createElement("div");box.id="w4Coupon";box.className="w4-coupon";
     box.innerHTML='<input name="discountCode" maxlength="40" autocomplete="off" placeholder="Discount code" aria-label="Discount code"><button type="button" id="w4ApplyCoupon">Apply</button><p class="w4-note" id="w4CouponMessage" style="grid-column:1/-1">Have a code? Apply it before placing your order.</p>';
     if(submit)submit.parentNode.insertBefore(box,submit);else form.append(box);
@@ -75,8 +75,8 @@
     list.querySelectorAll(".inventory-item").forEach(row=>{
       if(row.querySelector("[data-w4-view]"))return;
       const label=row.querySelector("strong")?.textContent||"";
-      const match=label.match(/#(\d+)/);if(!match)return;
-      const btn=document.createElement("button");btn.type="button";btn.textContent="View tracking";btn.dataset.w4View=match[1];btn.style.cssText="border:1px solid #111;background:#fff;padding:8px 10px;font-size:10px";
+      const orderId=row.dataset.orderId||label.match(/#(\d+)/)?.[1];if(!orderId)return;
+      const btn=document.createElement("button");btn.type="button";btn.textContent="View tracking";btn.dataset.w4View=orderId;btn.style.cssText="border:1px solid #111;background:#fff;padding:8px 10px;font-size:10px";
       row.append(btn);
     });
   }
@@ -125,7 +125,7 @@
     const box=$("#sellerOrders",root);if(!box)return;
     box.querySelectorAll(".inventory-item").forEach(row=>{
       if(row.querySelector("[data-w4-status]"))return;
-      const id=row.dataset.orderId;if(!id)return;
+      const id=row.dataset.orderId;if(!id||row.dataset.paymentStatus!=="paid")return;
       const select=document.createElement("select");select.dataset.w4Status=id;
       [["processing","Processing"],["dispatched","Dispatched"],["delivered","Delivered"],["cancelled","Cancelled"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;select.append(o)});
       select.value=row.dataset.orderStatus||"processing";
