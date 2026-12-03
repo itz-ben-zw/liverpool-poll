@@ -96,14 +96,14 @@ async function settlePayment(data){
     if(data.transactionStatus==="SUCCESS"){await c.query("update public.orders set status='processing',payment_status='paid',updated_at=now() where id=$1",[o.id]);}
     else if(["FAILED","CANCELLED","REVERSED","EXPIRED"].includes(String(data.transactionStatus||"").toUpperCase())){
       const changed=await c.query("update public.orders set status='payment_failed',payment_status='failed',updated_at=now() where id=$1 and payment_status='pending' returning id",[o.id]);
-      if(changed.rowCount){const items=await c.query("select product_id,quantity from public.order_items where order_id=$1",[o.id]);for(const i of items.rows)await c.query("update public.products set stock=stock+$1,updated_at=now() where id=$2",[i.quantity,i.product_id]);}
+      if(changed.rowCount){const items=await c.query("select product_id,quantity from public.order_items where order_id=$1",[o.id]);for(const i of items.rows)await c.query("update public.products set stock=stock+$1,updated_at=now() where id=$2",[i.quantity,i.product_id]);const coupon=await c.query("select discount_code from public.orders where id=$1",[o.id]);if(coupon.rows[0]?.discount_code)await c.query("update public.discount_codes set used_count=greatest(0,used_count-1),updated_at=now() where code=$1",[coupon.rows[0].discount_code]);}
     }
     await c.query("commit");return {status:data.transactionStatus||"PENDING",orderId:Number(o.id)};
   }catch(e){await c.query("rollback");throw e;}finally{c.release();}
 }
 async function restoreOrder(orderId){
   const c=await pool.connect();
-  try{await c.query("begin");const changed=await c.query("update public.orders set status='payment_failed',payment_status='failed',updated_at=now() where id=$1 and payment_status='pending' returning id",[orderId]);if(changed.rowCount){const rows=await c.query("select product_id,quantity from public.order_items where order_id=$1",[orderId]);for(const i of rows.rows)await c.query("update public.products set stock=stock+$1,updated_at=now() where id=$2",[i.quantity,i.product_id]);}await c.query("commit");}
+  try{await c.query("begin");const changed=await c.query("update public.orders set status='payment_failed',payment_status='failed',updated_at=now() where id=$1 and payment_status='pending' returning id",[orderId]);if(changed.rowCount){const rows=await c.query("select product_id,quantity from public.order_items where order_id=$1",[orderId]);for(const i of rows.rows)await c.query("update public.products set stock=stock+$1,updated_at=now() where id=$2",[i.quantity,i.product_id]);const coupon=await c.query("select discount_code from public.orders where id=$1",[orderId]);if(coupon.rows[0]?.discount_code)await c.query("update public.discount_codes set used_count=greatest(0,used_count-1),updated_at=now() where code=$1",[coupon.rows[0].discount_code]);}await c.query("commit");}
   catch(e){await c.query("rollback");console.error("[orders] stock restore failed:",e.code||"unknown");}finally{c.release();}
 }
 async function recordDemoPayment(orderId,method,outcome){
