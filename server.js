@@ -120,7 +120,7 @@ async function recordDemoPayment(orderId,method,outcome){
       const changed=await c.query("update public.orders set payment_reference=$1,payment_provider=$2,status='payment_failed',payment_status='failed',updated_at=now() where id=$3 and payment_status='pending' returning id",[reference,method,orderId]);
       if(changed.rowCount){
         const rows=await c.query("select product_id,quantity from public.order_items where order_id=$1",[orderId]);
-        for(const item of rows.rows)await c.query("update public.products set stock=stock+$1,updated_at=now() where id=$2",[item.quantity,item.product_id]);
+        for(const item of rows.rows)await c.query("update public.products set stock=stock+$1,updated_at=now() where id=$2",[item.quantity,item.product_id]);const coupon=await c.query("select discount_code from public.orders where id=$1",[orderId]);if(coupon.rows[0]?.discount_code)await c.query("update public.discount_codes set used_count=greatest(0,used_count-1),updated_at=now() where code=$1",[coupon.rows[0].discount_code]);
       }
     }
     await c.query("commit");
