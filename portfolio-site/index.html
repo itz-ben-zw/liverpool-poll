@@ -3,72 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101114">
+<meta name="theme-color" content="#111111">
 <meta name="description" content="Benji Chigodo — Software Engineering, Artificial Intelligence and Cybersecurity.">
 <title>Benji Chigodo — Systems in Motion</title>
 <style>
-:root{--bg:#101114;--panel:#17191e;--panel2:#1d2026;--ink:#f1f1ec;--muted:#92969f;--line:#30343c;--lime:#c5f36b;--blue:#8caeff;--orange:#ffad78;--lav:#c5a8ff;--max:1180px}
+:root{--bg:#111111;--panel:#17191e;--panel2:#1d2026;--ink:#f7f7f5;--muted:#777777;--line:#30343c;--lime:#d71920;--blue:#8caeff;--orange:#ffad78;--lav:#c5a8ff;--max:1180px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}a{color:inherit;text-decoration:none}button{font:inherit}
-.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:15px;font-weight:750;letter-spacing:-.04em}.brand span{color:var(--lime)}.nav{display:flex;gap:27px;color:var(--muted);font-size:12px}.nav a:hover,.nav a:focus{color:var(--ink)}.availability{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 14px #c5f36b77}
-.hero{padding:105px 0 76px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}.eyebrow,.kicker{font:600 10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}h1{font-size:clamp(54px,7.7vw,100px);line-height:.94;letter-spacing:-.085em;margin:25px 0 26px;font-weight:650;max-width:720px}h1 em{font-style:normal;color:var(--lime)}.intro{max-width:490px;color:#b5b7bd;font-size:16px;line-height:1.8}.hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}.btn{border:1px solid var(--line);padding:12px 17px;border-radius:3px;font-size:12px;font-weight:650;display:inline-flex;align-items:center;gap:12px;transition:.2s}.btn.primary{background:var(--lime);color:#101114;border-color:var(--lime)}.btn:hover{transform:translateY(-2px);border-color:var(--lime)}.hero-note{font:11px ui-monospace,monospace;color:var(--muted);margin-top:25px}
-.map-shell{background:radial-gradient(ellipse at center,#20252a 0%,#15171b 58%,#111216 100%);border:1px solid #30343c;border-radius:8px;padding:18px;position:relative;min-height:390px;overflow:hidden}.map-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.08em}.live-label{color:var(--lime)}.map-svg{width:100%;height:310px;display:block;margin-top:10px}.edge{stroke:#414852;stroke-width:1.25;stroke-dasharray:4 5;fill:none}.edge.active{stroke:var(--lime);stroke-dasharray:none;opacity:.8}.node{cursor:pointer;outline:none}.node circle{fill:#20242a;stroke:#606873;stroke-width:1.5;transition:.2s}.node text{fill:#e8e9e5;font:11px ui-monospace,monospace;text-anchor:middle}.node .sub{fill:#8d949e;font-size:8px}.node:hover circle,.node:focus circle,.node.selected circle{stroke:var(--lime);stroke-width:2.5;fill:#2a3422}.node.core circle{fill:var(--lime);stroke:var(--lime)}.node.core text{fill:#101114;font-weight:800}.map-hint{font-size:10px;color:var(--muted);text-align:center;margin-top:-4px}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:15px;font-weight:750;letter-spacing:-.04em}.brand span{color:var(--lime)}.nav{display:flex;gap:27px;color:var(--muted);font-size:12px}.nav a:hover,.nav a:focus{color:var(--ink)}.availability{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 14px #d7192077}
+.hero{padding:105px 0 76px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}.eyebrow,.kicker{font:600 10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}h1{font-size:clamp(54px,7.7vw,100px);line-height:.94;letter-spacing:-.085em;margin:25px 0 26px;font-weight:650;max-width:720px}h1 em{font-style:normal;color:var(--lime)}.intro{max-width:490px;color:#b5b7bd;font-size:16px;line-height:1.8}.hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}.btn{border:1px solid var(--line);padding:12px 17px;border-radius:3px;font-size:12px;font-weight:650;display:inline-flex;align-items:center;gap:12px;transition:.2s}.btn.primary{background:var(--lime);color:#111111;border-color:var(--lime)}.btn:hover{transform:translateY(-2px);border-color:var(--lime)}.hero-note{font:11px ui-monospace,monospace;color:var(--muted);margin-top:25px}
+.map-shell{background:radial-gradient(ellipse at center,#20252a 0%,#15171b 58%,#111216 100%);border:1px solid #30343c;border-radius:8px;padding:18px;position:relative;min-height:390px;overflow:hidden}.map-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.08em}.live-label{color:var(--lime)}.map-svg{width:100%;height:310px;display:block;margin-top:10px}.edge{stroke:#414852;stroke-width:1.25;stroke-dasharray:4 5;fill:none}.edge.active{stroke:var(--lime);stroke-dasharray:none;opacity:.8}.node{cursor:pointer;outline:none}.node circle{fill:#20242a;stroke:#606873;stroke-width:1.5;transition:.2s}.node text{fill:#e8e9e5;font:11px ui-monospace,monospace;text-anchor:middle}.node .sub{fill:#8d949e;font-size:8px}.node:hover circle,.node:focus circle,.node.selected circle{stroke:var(--lime);stroke-width:2.5;fill:#2a3422}.node.core circle{fill:var(--lime);stroke:var(--lime)}.node.core text{fill:#111111;font-weight:800}.map-hint{font-size:10px;color:var(--muted);text-align:center;margin-top:-4px}
 .section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:34px}.section h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.07em;line-height:1;margin:12px 0 0}.section-intro{max-width:340px;color:var(--muted);font-size:13px;line-height:1.7}
 .project-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:18px}.project-list{display:flex;flex-direction:column;gap:8px}.project-tab{width:100%;text-align:left;background:transparent;border:1px solid var(--line);color:var(--ink);padding:17px;border-radius:4px;cursor:pointer;display:grid;grid-template-columns:35px 1fr auto;gap:10px;align-items:center;transition:.2s}.project-tab:hover,.project-tab.active{background:var(--panel);border-color:#71804e}.project-tab .num{font:10px ui-monospace,monospace;color:var(--muted)}.project-tab strong{font-size:14px;letter-spacing:-.02em}.project-tab small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.arrow{color:var(--lime)}.project-detail{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:30px;min-height:330px}.detail-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.tag{font:10px ui-monospace,monospace;color:var(--lime);border:1px solid #4d6034;padding:5px 8px;border-radius:2px}.detail-index{font:10px ui-monospace,monospace;color:var(--muted)}.project-detail h3{font-size:34px;letter-spacing:-.06em;margin:28px 0 10px}.project-detail p{color:#b1b4bb;font-size:13px;line-height:1.8;max-width:590px}.stack{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0}.stack span{font:10px ui-monospace,monospace;color:#c5c8ce;background:#252930;padding:6px 8px;border-radius:2px}.detail-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:17px;margin-top:24px;color:var(--muted);font-size:11px}.detail-bottom a{color:var(--lime)}.detail-bottom a:hover{text-decoration:underline}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}.about-copy{font-size:19px;line-height:1.75;letter-spacing:-.02em;max-width:580px}.about-copy strong{color:var(--lime);font-weight:550}.focus-list{border-top:1px solid var(--line)}.focus-row{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:13px}.focus-row span:last-child{color:var(--muted);font:10px ui-monospace,monospace}
 .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.milestone{padding:20px;background:var(--panel);border:1px solid var(--line);min-height:150px}.milestone .year{font:10px ui-monospace,monospace;color:var(--lime)}.milestone h3{font-size:17px;margin:19px 0 6px;letter-spacing:-.03em}.milestone p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
 .contact{padding:90px 0 70px;border-top:1px solid var(--line)}.contact h2{font-size:clamp(48px,8vw,92px);line-height:.95;letter-spacing:-.085em;max-width:850px;margin:15px 0 28px}.contact h2 span{color:var(--lime)}.contact-row{display:flex;justify-content:space-between;align-items:end;gap:24px}.contact-copy{color:var(--muted);font-size:13px;max-width:350px}.footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify-content:space-between;color:var(--muted);font:10px ui-monospace,monospace}.footer-links{display:flex;gap:18px}.footer a:hover{color:var(--lime)}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--lime);color:#101114;padding:10px 14px;border-radius:3px;font:11px ui-monospace,monospace;transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--lime);color:#111111;padding:10px 14px;border-radius:3px;font:11px ui-monospace,monospace;transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
 .command{position:fixed;inset:0;background:#050608c9;display:none;align-items:flex-start;justify-content:center;padding:15vh 18px 20px;z-index:10}.command.open{display:flex}.command-box{width:min(520px,100%);background:#191c22;border:1px solid #414750;border-radius:6px;box-shadow:0 25px 100px #0009;overflow:hidden}.command input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:18px;color:var(--ink);font-size:14px;outline:none}.command-list{padding:8px}.command-list button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:12px;border-radius:3px;cursor:pointer;font-size:12px}.command-list button:hover{background:#2a2e35}.command-foot{padding:10px 15px;border-top:1px solid var(--line);color:var(--muted);font:10px ui-monospace,monospace}
 @media(max-width:760px){.wrap{width:min(100% - 34px,var(--max))}.topbar{height:65px}.nav{display:none}.hero{grid-template-columns:1fr;padding:76px 0 54px;gap:38px}h1{font-size:clamp(55px,14vw,82px)}.map-shell{min-height:340px;padding:14px}.map-svg{height:270px}.section{padding:58px 0}.section-head{display:block}.section-intro{margin-top:16px}.project-layout,.about-grid{grid-template-columns:1fr}.project-detail{min-height:0;padding:22px}.project-detail h3{font-size:29px;margin-top:22px}.about-grid{gap:30px}.about-copy{font-size:17px}.timeline{grid-template-columns:1fr}.milestone{min-height:0}.contact{padding:65px 0 50px}.contact-row{display:block}.contact-copy{margin-bottom:22px}.footer{gap:15px;flex-direction:column}.footer-links{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+:root{--bg:#111111;--panel:#191919;--panel2:#222222;--ink:#f7f7f5;--muted:#a2a2a0;--line:#343434;--lime:#d71920}
+body{background:#111;color:#f7f7f5}
+.brand span,.node.selected circle,.node:hover circle{stroke:#d71920;color:#d71920}
+.btn.primary{background:#d71920;border-color:#d71920;color:#fff}
+.btn:hover{border-color:#d71920}
+.project-tab:hover,.project-tab.active{border-color:#d71920}
+.project-detail{background:#191919}
+.project-detail .stack span{background:#292929}
+.project-detail a{color:#e53a40}
+.hero-revised{display:flex;flex-direction:column;gap:34px;padding:42px 0 78px}
+.project-preview{width:100%;height:min(68vw,620px);min-height:320px;background:#1a1a1a;border:1px solid #383838;overflow:hidden;border-radius:3px}
+.project-preview iframe{display:block;width:100%;height:100%;border:0;background:#f7f7f5}
+.hero-copy{max-width:920px}
+.hero-copy h1{font-size:clamp(46px,7vw,88px);line-height:1.02;letter-spacing:-.045em;font-weight:650;max-width:900px;margin:0 0 20px}
+.hero-copy p{max-width:700px;color:#c2c2bf;font-size:16px;line-height:1.8;margin:0}
+.hero-actions{margin-top:26px}
+.eyebrow,.kicker,.availability,.map-shell,.map-hint,.detail-top,.detail-index,.tag,.arrow{display:none!important}
+.section h2{letter-spacing:-.045em}
+.project-detail h3{letter-spacing:-.045em}
+.project-tab{grid-template-columns:35px 1fr}
+.detail-bottom{border-top:1px solid #383838}
+@media(max-width:760px){.hero-revised{padding:24px 0 55px;gap:25px}.project-preview{height:74vw;min-height:270px}.hero-copy h1{font-size:clamp(43px,11vw,64px);line-height:1.02;letter-spacing:-.035em}.hero-copy p{font-size:14px}.project-tab{grid-template-columns:30px 1fr}}
+
 </style>
 </head>
 <body>
 <header class="wrap topbar">
   <a class="brand" href="#home">BENJI<span>.</span></a>
   <nav class="nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
-  <div class="availability"><i class="dot"></i> BUILDING IN PUBLIC</div>
+  
 </header>
 <main>
-<section class="wrap hero" id="home">
-  <div>
-    <div class="eyebrow">SOFTWARE · AI · SECURITY</div>
-    <h1>I build systems that bring <em>ideas</em> to life.</h1>
-    <p class="intro">I'm Benji, an Informatics student exploring the space where software engineering, artificial intelligence and cybersecurity meet. I like turning complicated ideas into things people can actually use.</p>
-    <div class="hero-actions"><a class="btn primary" href="#work">Explore my work <span>↘</span></a><a class="btn" href="#contact">Get in touch <span>↗</span></a></div>
-    <div class="hero-note">BASED IN ZIMBABWE · OPEN TO LEARNING & COLLABORATION</div>
+<section class="wrap hero hero-revised" id="home">
+  <div class="project-preview">
+    <iframe src="https://stnd-store.onrender.com" title="Live preview of the STND e-commerce project" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
-  <div class="map-shell" aria-label="Interactive project system map">
-    <div class="map-head"><span>BENJI / SYSTEM MAP</span><span class="live-label">● INTERACTIVE</span></div>
-    <svg class="map-svg" viewBox="0 0 440 310" role="img" aria-label="A network connecting Benji to four software projects">
-      <path class="edge" d="M220 155 L105 65 M220 155 L337 65 M220 155 L105 245 M220 155 L337 245"/>
-      <path class="edge active" d="M220 155 L105 65"/>
-      <g class="node" data-project="conclave" tabindex="0" role="button" aria-label="Explore Conclave project"><circle cx="105" cy="65" r="39"/><text x="105" y="63">CONCLAVE</text><text class="sub" x="105" y="78">MULTI-AI</text></g>
-      <g class="node" data-project="zimrent" tabindex="0" role="button" aria-label="Explore ZimRent project"><circle cx="337" cy="65" r="39"/><text x="337" y="63">ZIMRENT</text><text class="sub" x="337" y="78">PROPTECH</text></g>
-      <g class="node" data-project="nust" tabindex="0" role="button" aria-label="Explore NUST records project"><circle cx="105" cy="245" r="39"/><text x="105" y="243">NUST DB</text><text class="sub" x="105" y="258">EDTECH</text></g>
-      <g class="node" data-project="stnd" tabindex="0" role="button" aria-label="Explore STND project"><circle cx="337" cy="245" r="39"/><text x="337" y="243">STND</text><text class="sub" x="337" y="258">COMMERCE</text></g>
-      <g class="node core" tabindex="0" role="button" aria-label="Benji, the central node"><circle cx="220" cy="155" r="48"/><text x="220" y="151">BENJI</text><text x="220" y="166" style="font-size:8px">BUILDER</text></g>
-    </svg>
-    <div class="map-hint">SELECT A NODE TO EXPLORE A PROJECT</div>
+  <div class="hero-copy">
+    <h1>I build systems that bring ideas to life.</h1>
+    <p>I'm Benji, an Informatics student at NUST in Zimbabwe. I build web applications and explore how software engineering, artificial intelligence and cybersecurity can solve practical problems.</p>
+    <div class="hero-actions"><a class="btn primary" href="#work">Explore my projects</a><a class="btn" href="#contact">Get in touch</a></div>
   </div>
 </section>
 
 <section class="section" id="work">
   <div class="wrap">
-    <div class="section-head"><div><div class="kicker">01 / SELECTED WORK</div><h2>Things I've built.</h2></div><p class="section-intro">A few experiments and university projects. Each one taught me something about building beyond the tutorial.</p></div>
+    <div class="section-head"><div><h2>Things I've built.</h2></div><p class="section-intro">A few experiments and university projects. Each one taught me something about building beyond the tutorial.</p></div>
     <div class="project-layout">
       <div class="project-list" role="tablist" aria-label="Projects">
-        <button class="project-tab active" data-project="conclave" role="tab" aria-selected="true"><span class="num">01</span><span><strong>Conclave</strong><small>Multi-model AI collaboration</small></span><span class="arrow">↗</span></button>
-        <button class="project-tab" data-project="zimrent" role="tab" aria-selected="false"><span class="num">02</span><span><strong>ZimRent</strong><small>Property rental platform</small></span><span class="arrow">↗</span></button>
-        <button class="project-tab" data-project="nust" role="tab" aria-selected="false"><span class="num">03</span><span><strong>NUST Student Records</strong><small>Records and fee tracking</small></span><span class="arrow">↗</span></button>
-        <button class="project-tab" data-project="stnd" role="tab" aria-selected="false"><span class="num">04</span><span><strong>STND</strong><small>E-commerce university project</small></span><span class="arrow">↗</span></button>
+        <button class="project-tab active" data-project="conclave" role="tab" aria-selected="true"><span class="num">01</span><span><strong>Conclave</strong><small>Multi-model AI collaboration</small></span><span class="arrow"></span></button>
+        <button class="project-tab" data-project="zimrent" role="tab" aria-selected="false"><span class="num">02</span><span><strong>ZimRent</strong><small>Property rental platform</small></span><span class="arrow"></span></button>
+        <button class="project-tab" data-project="nust" role="tab" aria-selected="false"><span class="num">03</span><span><strong>NUST Student Records</strong><small>Records and fee tracking</small></span><span class="arrow"></span></button>
+        <button class="project-tab" data-project="stnd" role="tab" aria-selected="false"><span class="num">04</span><span><strong>STND</strong><small>E-commerce university project</small></span><span class="arrow"></span></button>
       </div>
       <article class="project-detail" id="project-detail" aria-live="polite">
-        <div class="detail-top"><span class="tag" id="detail-tag">AI / COLLABORATION</span><span class="detail-index" id="detail-index">PROJECT 01 — 04</span></div>
+        
         <h3 id="detail-title">Conclave</h3>
         <p id="detail-desc">An AI collaboration environment designed to bring multiple model providers into one shared room, with persistent context and coordinated turns rather than isolated chatbot conversations.</p>
         <div class="stack" id="detail-stack"><span>Next.js</span><span>Fastify</span><span>PostgreSQL</span><span>Prisma</span><span>Server-Sent Events</span></div>
-        <div class="detail-bottom"><span id="detail-role">Personal project · In development</span><a id="detail-link" href="https://github.com/itz-ben-zw/conclave" target="_blank" rel="noreferrer">View repository ↗</a></div>
+        <div class="detail-bottom"><a id="detail-link" href="https://github.com/itz-ben-zw/conclave" target="_blank" rel="noreferrer">View repository</a></div>
       </article>
     </div>
   </div>
@@ -76,7 +88,7 @@
 
 <section class="section" id="about">
   <div class="wrap">
-    <div class="section-head"><div><div class="kicker">02 / THE PERSON BEHIND THE BUILDS</div><h2>Curious by default.</h2></div></div>
+    <div class="section-head"><div><h2>Curious by default.</h2></div></div>
     <div class="about-grid">
       <p class="about-copy">I'm studying <strong>Informatics at NUST</strong> and building my way through the wider world of technology. My interests span full-stack development, AI-powered applications, databases and the security that keeps systems trustworthy. I'm still learning, and I prefer learning by making real things.</p>
       <div class="focus-list">
@@ -91,7 +103,7 @@
 
 <section class="section" id="journey">
   <div class="wrap">
-    <div class="section-head"><div><div class="kicker">03 / CURRENT CHAPTER</div><h2>Always in progress.</h2></div><p class="section-intro">A snapshot of the path so far. No inflated titles, just the work and the learning.</p></div>
+    <div class="section-head"><div><h2>Always in progress.</h2></div><p class="section-intro">A snapshot of the path so far. No inflated titles, just the work and the learning.</p></div>
     <div class="timeline">
       <article class="milestone"><div class="year">NOW</div><h3>NUST Informatics</h3><p>Undergraduate study, building foundations in information systems, databases and software.</p></article>
       <article class="milestone"><div class="year">BUILDING</div><h3>Independent projects</h3><p>Developing practical applications and learning through architecture, implementation and iteration.</p></article>
@@ -102,13 +114,13 @@
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="kicker">04 / OPEN CHANNEL</div>
+    
     <h2>Have an idea?<br><span>Let's build it.</span></h2>
-    <div class="contact-row"><p class="contact-copy">Interested in collaborating, discussing a project or sharing opportunities? Find me through the links below.</p><div class="hero-actions"><a class="btn primary" href="https://github.com/itz-ben-zw" target="_blank" rel="noreferrer">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/tinoushe-benjamin-chigodo-57a5183b" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div>
+    <div class="contact-row"><p class="contact-copy">Interested in collaborating, discussing a project or sharing opportunities? Find me through the links below.</p><div class="hero-actions"><a class="btn primary" href="https://github.com/itz-ben-zw" target="_blank" rel="noreferrer">GitHub</a><a class="btn" href="https://www.linkedin.com/in/tinoushe-benjamin-chigodo-57a5183b" target="_blank" rel="noreferrer">LinkedIn</a></div></div>
   </div>
 </section>
 </main>
-<footer class="wrap footer"><span>© <span id="year"></span> BENJI CHIGODO</span><div class="footer-links"><a href="#home">BACK TO TOP ↑</a><a href="https://github.com/itz-ben-zw" target="_blank" rel="noreferrer">GITHUB ↗</a></div></footer>
+<footer class="wrap footer"><span>© <span id="year"></span> BENJI CHIGODO</span><div class="footer-links"><a href="#home">BACK TO TOP </a><a href="https://github.com/itz-ben-zw" target="_blank" rel="noreferrer">GITHUB</a></div></footer>
 <div class="toast" id="toast">PROJECT SELECTED</div>
 <div class="command" id="command" role="dialog" aria-modal="true" aria-label="Command menu">
   <div class="command-box"><input id="command-input" type="text" placeholder="Where do you want to go?" aria-label="Search commands"><div class="command-list" id="command-list">
@@ -117,24 +129,21 @@
 </div>
 <script>
 const projects={
- conclave:{tag:"AI / COLLABORATION",title:"Conclave",desc:"An AI collaboration environment designed to bring multiple model providers into one shared room, with persistent context and coordinated turns rather than isolated chatbot conversations.",stack:["Next.js","Fastify","PostgreSQL","Prisma","Server-Sent Events","TypeScript"],role:"Personal project · In development",link:"https://github.com/itz-ben-zw/conclave"},
- zimrent:{tag:"PROPTECH / FULL-STACK",title:"ZimRent",desc:"A property rental platform concept focused on the Zimbabwean market, connecting rental listings and the people searching for them. Work has involved application flows, database integration and deployment.",stack:["Node.js","PostgreSQL","Supabase","Render","Authentication"],role:"Personal project · Iterative development",link:"https://github.com/itz-ben-zw/zimrent"},
- nust:{tag:"DATABASES / STUDENT SYSTEMS",title:"NUST Student Records System",desc:"A relational database project for university student records, tuition fee management and payment tracking, with role-aware access and an AI assistant planned as a separate feature.",stack:["PostgreSQL","Supabase","Render","Database design","Gemini integration"],role:"University project · Development",link:"https://github.com/itz-ben-zw/NUST-students-database"},
- stnd:{tag:"E-COMMERCE / TEAM PROJECT",title:"STND",desc:"A university e-commerce project exploring the core flows behind an online store, including product data, customer accounts, orders and database-backed functionality.",stack:["PostgreSQL","Supabase","Web development","Authentication","E-commerce"],role:"University group project",link:"https://github.com/itz-ben-zw/liverpool-poll"}
+ conclave:{title:"Conclave",desc:"An AI collaboration environment designed to bring multiple model providers into one shared room, with persistent context and coordinated turns rather than isolated chatbot conversations.",stack:["Next.js","Fastify","PostgreSQL","Prisma","Server-Sent Events","TypeScript"],link:"https://github.com/itz-ben-zw/conclave"},
+ zimrent:{title:"ZimRent",desc:"A property rental platform concept focused on the Zimbabwean market, connecting rental listings and the people searching for them. Work has involved application flows, database integration and deployment.",stack:["Node.js","PostgreSQL","Supabase","Render","Authentication"],link:"https://github.com/itz-ben-zw/zimrent"},
+ nust:{title:"NUST Student Records System",desc:"A relational database project for university student records, tuition fee management and payment tracking, with role-aware access and an AI assistant planned as a separate feature.",stack:["PostgreSQL","Supabase","Render","Database design","Gemini integration"],link:"https://github.com/itz-ben-zw/NUST-students-database"},
+ stnd:{title:"STND",desc:"A university e-commerce project exploring the core flows behind an online store, including product data, customer accounts, orders and database-backed functionality.",stack:["PostgreSQL","Supabase","Web development","Authentication","E-commerce"],link:"https://github.com/itz-ben-zw/liverpool-poll"}
 };
-const tabs=[...document.querySelectorAll(".project-tab")],nodes=[...document.querySelectorAll(".node[data-project]")];
-function selectProject(key,scroll=false){
+const tabs=[...document.querySelectorAll(".project-tab")];
+function selectProject(key){
  const p=projects[key];if(!p)return;
  tabs.forEach(t=>{let active=t.dataset.project===key;t.classList.toggle("active",active);t.setAttribute("aria-selected",String(active))});
- nodes.forEach(n=>n.classList.toggle("selected",n.dataset.project===key));
- document.querySelectorAll(".edge").forEach(e=>e.classList.remove("active"));
- const map={conclave:0,zimrent:1,nust:2,stnd:3};document.querySelectorAll(".edge")[map[key]].classList.add("active");
- document.getElementById("detail-tag").textContent=p.tag;document.getElementById("detail-title").textContent=p.title;document.getElementById("detail-desc").textContent=p.desc;document.getElementById("detail-index").textContent=`PROJECT 0${map[key]+1} — 04`;document.getElementById("detail-role").textContent=p.role;document.getElementById("detail-link").href=p.link;
+ document.getElementById("detail-title").textContent=p.title;
+ document.getElementById("detail-desc").textContent=p.desc;
+ document.getElementById("detail-link").href=p.link;
  const stack=document.getElementById("detail-stack");stack.replaceChildren(...p.stack.map(s=>{let el=document.createElement("span");el.textContent=s;return el}));
- if(scroll&&window.innerWidth<760)document.getElementById("work").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 tabs.forEach(t=>t.addEventListener("click",()=>selectProject(t.dataset.project)));
-nodes.forEach(n=>{n.addEventListener("click",()=>selectProject(n.dataset.project,true));n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectProject(n.dataset.project,true)}})});
 document.getElementById("year").textContent=new Date().getFullYear();
 const command=document.getElementById("command"),input=document.getElementById("command-input"),list=document.getElementById("command-list");
 function openCommand(){command.classList.add("open");input.value="";input.focus()}
